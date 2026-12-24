@@ -435,6 +435,7 @@
           h('div', { class: 'amount' }, assetLines(toNumber(result.unassigned), settled, estate).map((line) => h('b', { text: line }))))),
       h('h3', { text: 'কেন এভাবে ভাগ হলো' }),
       h('ol', { class: 'explain' }, explanation.map((step) => h('li', {}, h('b', { text: step.title }), step.text))),
+      h('a', { class: 'dolil-link no-print', href: 'dolil.html', target: '_blank', rel: 'noopener', text: 'এই নিয়মগুলোর আয়াত ও হাদিস দেখুন' }),
       result.blocked.length > 0 && h('h3', { text: 'যাঁরা অংশ পাননি' }),
       result.blocked.length > 0 && h('ul', { class: 'blocked' }, result.blocked.map((item) =>
         h('li', {}, h('strong', { text: people(item.key, item.count) + ': ' }), blockedText(item)))),
