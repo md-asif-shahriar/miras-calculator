@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>মিরাস ক্যালকুলেটর</title>
+  <meta name="description" content="ইসলামি উত্তরাধিকার আইন অনুযায়ী কে কত সম্পত্তি পাবেন, সহজ বাংলা ব্যাখ্যাসহ হিসাব।">
+  <meta name="theme-color" content="#143c3a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='4' height='16' fill='%23a8322a'/%3E%3Crect x='5' width='11' height='16' fill='%231b6b5f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>মিরাস ক্যালকুলেটর</h1>
+      <p>মৃত ব্যক্তির সম্পত্তি থেকে কে কত পাবেন, ইসলামি আইনে তার হিসাব ও সহজ ব্যাখ্যা।</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="form" novalidate>
+      <section class="panel" aria-labelledby="h-person">
+        <h2 id="h-person">যিনি মারা গেছেন</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="name">নাম</label>
+            <input id="name" name="name" type="text" autocomplete="off" maxlength="80" placeholder="যেমন: আব্দুল করিম">
+          </div>
+          <fieldset class="field choice" data-choice="gender">
+            <legend>তিনি</legend>
+            <div class="segmented">
+              <label><input type="radio" name="gender" value="male" checked><span>পুরুষ</span></label>
+              <label><input type="radio" name="gender" value="female"><span>নারী</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-estate">
+        <h2 id="h-estate">রেখে যাওয়া সম্পত্তি</h2>
+        <p class="hint">টাকা, জমি বা দুটোই দিতে পারেন। জমি থাকলে নিচের “জমি আছে?” খুলুন। বাংলা বা ইংরেজি সংখ্যা, যেকোনোটি লিখুন।</p>
+        <div class="grid">
+          <div class="field">
+            <label for="cash">টাকার পরিমাণ</label>
+            <input id="cash" name="cash" type="text" inputmode="decimal" autocomplete="off" placeholder="যেমন: ২৪০০০০০" data-money aria-describedby="cash-words">
+            <p class="words" id="cash-words"></p>
+          </div>
+        </div>
+        <details>
+          <summary>জমি আছে?<span class="status" id="land-status"></span></summary>
+          <div class="grid">
+            <div class="field">
+              <label for="land">জমির পরিমাণ</label>
+              <div class="joined">
+                <input id="land" name="land" type="text" inputmode="decimal" autocomplete="off" placeholder="যেমন: ৩৩">
+                <select id="unit" name="unit" aria-label="জমির একক">
+                  <option>শতাংশ</option>
+                  <option>কাঠা</option>
+                  <option>বিঘা</option>
+                  <option>একর</option>
+                  <option>বর্গফুট</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>দাফনের খরচ, ঋণ বা ওসিয়ত আছে?<span class="status" id="cuts-status"></span></summary>
+          <p class="hint">ভাগ করার আগে এগুলো টাকা থেকে বাদ যাবে। স্ত্রীর মোহর বাকি থাকলে সেটাও ঋণ।</p>
+          <div class="grid three">
+            <div class="field">
+              <label for="funeral">দাফন-কাফনের খরচ (টাকা)</label>
+              <input id="funeral" name="funeral" type="text" inputmode="decimal" autocomplete="off" data-money aria-describedby="funeral-words">
+              <p class="words" id="funeral-words"></p>
+            </div>
+            <div class="field">
+              <label for="debt">ঋণ (টাকা)</label>
+              <input id="debt" name="debt" type="text" inputmode="decimal" autocomplete="off" data-money aria-describedby="debt-words">
+              <p class="words" id="debt-words"></p>
+            </div>
+            <div class="field">
+              <label for="will">ওসিয়ত, ওয়ারিশ নন এমন কারও জন্য (টাকা)</label>
+              <input id="will" name="will" type="text" inputmode="decimal" autocomplete="off" data-money aria-describedby="will-words">
+              <p class="words" id="will-words"></p>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>অন্যান্য খরচ<span class="status" id="others-status"></span></summary>
+          <p class="hint">মৃত ব্যক্তির নিজের বকেয়া খরচ, যেমন চিকিৎসার বিল বা জমির খাজনা। মিলাদ বা খাওয়ানোর খরচ সব ওয়ারিশ রাজি না হলে এখানে ধরবেন না।</p>
+          <div id="others"></div>
+          <button class="add" id="add-other" type="button">+ আরেকটি খরচ</button>
+        </details>
+      </section>
+
+      <section class="panel" aria-labelledby="h-family">
+        <h2 id="h-family">মৃত্যুর সময় কারা জীবিত ছিলেন</h2>
+        <p class="hint">সম্পর্কগুলো মৃত ব্যক্তির দিক থেকে। অর্থাৎ “ছেলে” মানে মৃত ব্যক্তির ছেলে। শুরুতে সবাইকে “নেই” ধরা আছে, তাই যাঁরা জীবিত ছিলেন তাঁদের অংশ খুলে বদলে দিন।</p>
+        <div id="family"></div>
+      </section>
+
+      <div class="errors" id="errors" role="alert" hidden></div>
+
+      <noscript><p class="errors">হিসাব করতে ব্রাউজারে JavaScript চালু থাকতে হবে।</p></noscript>
+      <p class="errors" id="load-error" role="alert" hidden>পেজের কিছু অংশ লোড হয়নি। ইন্টারনেট সংযোগ দেখে পেজটি রিফ্রেশ করুন।</p>
+
+      <div class="actions">
+        <button class="primary" type="submit" disabled>হিসাব করুন</button>
+        <button class="plain" type="reset">সব মুছুন</button>
+      </div>
+    </form>
+
+    <section id="result" tabindex="-1" aria-labelledby="result-title" hidden></section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>হিসাব সুন্নি হানাফি ফিকহ অনুযায়ী। চূড়ান্ত বণ্টনের আগে একজন মুফতি এবং জমির ক্ষেত্রে একজন আইনজীবীর সঙ্গে মিলিয়ে নিন।</p>
+    <p>আপনার দেওয়া তথ্য এই ডিভাইসের বাইরে কোথাও যায় না।</p>
+  </footer>
+
+  <script src="js/engine.js"></script>
+  <script src="js/estate.js"></script>
+  <script src="js/explain.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if (!window.MirasReady) document.getElementById('load-error').hidden = false;
+  </script>
+</body>
+</html>
